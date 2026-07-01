@@ -1,8 +1,11 @@
 export type Platform = "instagram" | "youtube" | "tiktok";
 
+// ─── Search / List Data ───────────────────────────────────────────────────────
+
 export interface UserProfileSummary {
   user_id: string;
-  username: string;
+  /** May be absent for some YouTube channels — use `handle` or `custom_name` as fallback. */
+  username?: string;
   url: string;
   picture: string;
   fullname: string;
@@ -11,6 +14,7 @@ export interface UserProfileSummary {
   engagements?: number;
   engagement_rate?: number;
   handle?: string;
+  custom_name?: string;
   avg_views?: number;
 }
 
@@ -25,6 +29,8 @@ export interface SearchData {
   total: number;
   accounts: SearchAccount[];
 }
+
+// ─── Profile Detail ───────────────────────────────────────────────────────────
 
 export interface FullUserProfile extends UserProfileSummary {
   type?: string;
@@ -44,4 +50,19 @@ export interface ProfileDetailResponse {
     success: boolean;
     user_profile: FullUserProfile;
   };
+}
+
+// ─── Selected List ────────────────────────────────────────────────────────────
+
+export interface SelectedInfluencer {
+  /** Composite key: `${user_id}::${platform}` */
+  id: string;
+  user_id: string;
+  username: string;
+  fullname: string;
+  picture: string;
+  platform: Platform;
+  followers: number;
+  is_verified: boolean;
+  engagement_rate?: number;
 }
